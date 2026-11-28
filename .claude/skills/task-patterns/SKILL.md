@@ -79,7 +79,7 @@ tp config show                    # View merged configuration
 **Configuration Example:**
 ```json
 {
-  "teamFilter": ["TASK", "TEMPO"],
+  "teamFilter": ["TASK", "TEAM"],
   "defaultTeam": "TASK",
   "workspaceId": "optional_workspace_id"
 }
@@ -112,11 +112,11 @@ tp labels create "type:feature" -c "#00ff00"  # Hierarchical label
 
 # Update labels (auto-uses team from config!)
 tp labels update "Epic" --color "#8B5CF6" --description "Large features"
-tp labels update "Backend" -c "#EF4444" -d "Backend work" -t TEMPO  # Explicit team
+tp labels update "Backend" -c "#EF4444" -d "Backend work" -t TEAM  # Explicit team
 
 # Delete labels
 tp labels delete "old-label" --confirm
-tp labels delete "unused" -t TEMPO  # Explicit team
+tp labels delete "unused" -t TEAM  # Explicit team
 ```
 
 **Hierarchical Labels:**
@@ -241,7 +241,7 @@ When you need to update label colors/descriptions for a team:
 
 1. **Switch to team context:**
    ```bash
-   tp config teams TEMPO
+   tp config teams TEAM
    ```
 
 2. **Update labels (auto-detects team from config):**
@@ -292,13 +292,13 @@ When you need to update label colors/descriptions for a team:
 tp config show
 
 # Ensure team filter matches label's team
-tp config teams TEMPO           # Switch to correct team
+tp config teams TEAM           # Switch to correct team
 
 # Now update will find team-specific labels
 tp labels update "Label" --color "#FF0000"
 
 # Or explicitly specify team
-tp labels update "Label" --color "#FF0000" -t TEMPO
+tp labels update "Label" --color "#FF0000" -t TEAM
 ```
 
 **Problem:** Creating duplicate labels
